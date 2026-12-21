@@ -11,6 +11,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 /**
  * Forge client entrypoint for the legacy official-mapping range (Minecraft 1.21.1).
@@ -23,6 +24,21 @@ public final class DespotesForgeClient {
 
     /** v26.13-Alpha.1: HUD visibility toggle (default F8, rebindable in Controls). */
     private static KeyMapping toggleHudKey;
+
+    /**
+     * Forge 52.x injects the mod-loading context into the entry class.
+     * FML's {@code FMLModContainer.constructMod()} only ever looks up
+     * {@code (FMLJavaModLoadingContext)} and then {@code ()}; a bare
+     * {@code (IEventBus)} constructor is never tried.
+     */
+    public DespotesForgeClient(FMLJavaModLoadingContext context) {
+        this(context.getModEventBus());
+    }
+
+    /** Older Forge builds construct mods through the no-arg constructor only. */
+    public DespotesForgeClient() {
+        this(FMLJavaModLoadingContext.get().getModEventBus());
+    }
 
     public DespotesForgeClient(IEventBus modBus) {
         // v26.13-Alpha.1: HUD toggle key bind on the mod event bus. The default key is
