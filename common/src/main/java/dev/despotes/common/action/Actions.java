@@ -46,6 +46,8 @@ public final class Actions {
 //GitHub@NDBlockConnect | BlockConnect@StarsailsClover
             case "click":
                 return doClick(ctx, cmd);
+            case "scroll":
+                return doScroll(ctx, cmd);
             case "use":
                 return doUse(ctx, cmd);
             case "mouse":
@@ -1398,6 +1400,30 @@ public final class Actions {
 //GitHub@NDBlockConnect | BlockConnect@StarsailsClover
         res.addProperty("button", button);
         res.addProperty("op", op);
+        return Result.ok(res);
+    }
+
+    // ---- scroll (mouse wheel over the open GUI) ----
+
+    /**
+     * Scroll the open screen's mouse-wheel handler.
+     * <p>{"type":"scroll","x":250,"y":100,"dy":-1} — positive {@code dy} scrolls up,
+     * negative scrolls down (same sign convention as {@code mouseScrolled}).</p>
+     */
+    private static Result doScroll(ActionContext ctx, JsonObject cmd) {
+        IGamePlatform p = ctx.despotes().platform();
+        if (p.screen() == null || !p.screen().open()) {
+            throw ProtocolError.notOnScreen();
+        }
+        double x = Json.getDouble(cmd, "x", 0);
+        double y = Json.getDouble(cmd, "y", 0);
+        double dy = Json.getDouble(cmd, "dy", -1);
+        p.injectMouseScroll(x, y, dy);
+        JsonObject res = new JsonObject();
+        res.addProperty("executed", "scroll");
+        res.addProperty("x", x);
+        res.addProperty("y", y);
+        res.addProperty("dy", dy);
         return Result.ok(res);
     }
 

@@ -94,6 +94,10 @@ public interface IGamePlatform {
     default void injectMouseClick(double x, double y, int button, boolean pressed, boolean shift) {
     }
 
+    /** Inject a mouse-wheel scroll at GUI coordinates on the current screen. */
+    default void injectMouseScroll(double x, double y, double dy) {
+    }
+
     /** Inject typed characters into the focused text field / chat. */
     default void injectChars(String text) {
     }

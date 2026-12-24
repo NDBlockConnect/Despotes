@@ -272,6 +272,15 @@ public final class NativePlatform implements IGamePlatform {
         }
     }
 
+    @Override
+    public void injectMouseScroll(double x, double y, double dy) {
+        Screen s = Minecraft.getInstance().gui.screen();
+        if (s == null) {
+            return;
+        }
+        s.mouseScrolled(x, y, 0.0, dy);
+    }
+
     // ---- world interactions ----
 
     @Override

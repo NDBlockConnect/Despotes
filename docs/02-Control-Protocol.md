@@ -78,6 +78,14 @@ Delta mode adds to current rotation. Pitch is clamped to [-89.9, 89.9].
 
 Coordinates are GUI-scaled coordinates (same space as vanilla GUIs). When no screen is open, `click` falls back to world interaction (see 2.6).
 
+#### 2.5.1 `scroll` — GUI mouse wheel
+
+```json
+{ "type": "scroll", "x": 250, "y": 100, "dy": -1 }
+```
+
+Dispatches a mouse-wheel scroll to the open screen at GUI coordinates. Positive `dy` scrolls up, negative scrolls down (same sign convention as vanilla `mouseScrolled`); magnitude controls the number of wheel notches. Requires an open screen (`NOT_ON_SCREEN` otherwise).
+
 ### 2.6 `use` — world interaction
 
 ```json
