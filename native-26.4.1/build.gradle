@@ -1,0 +1,87 @@
+plugins {
+    id 'java-library'
+}
+
+version = mod_version + '-native-26.4.1'
+group = mod_group_id
+
+base {
+    archivesName = 'Despotes'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+// Compile against the official-named vanilla 26.4.1 client jar (Mojang unobfuscated from
+// 26.1 onward). Gson ships with the Minecraft client, so it is compileOnly here too.
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+def mcVersion = '26.4.1'
+def mcClientPath = System.getenv('DESPOTES_MC_JAR')
+if (mcClientPath == null) {
+    def candidates = [
+            "${System.getenv('LOCALAPPDATA')}/mdl/versions/${mcVersion}/${mcVersion}.jar",
+            "${System.getenv('APPDATA')}/mdl/instances/sails-26.4/versions/${mcVersion}/${mcVersion}.jar"
+    ]
+    mcClientPath = candidates.find { new File(it).exists() }
+}
+if (mcClientPath == null) {
+    throw new GradleException("Minecraft ${mcVersion} client jar not found; set DESPOTES_MC_JAR to the jar path")
+}
+def mcClient = file(mcClientPath)
+def asmDir = file("${System.getenv('LOCALAPPDATA')}/mdl/libraries/org/ow2/asm")
+
+dependencies {
+    compileOnly files(mcClient)
+    // Full vanilla dependency set (fastutil/guava/joml/slf4j/...): javac must resolve every
+    // type referenced by MC signatures.
+    compileOnly fileTree(dir: "${System.getenv('LOCALAPPDATA')}/mdl/libraries", include: "**/*.jar")
+    compileOnly "com.google.code.gson:gson:2.11.0"
+
+    // v26.2-Alpha.3: ASM for dynamic instrumentation. Implementation so the transformer
+    // classes are compiled against it; the classes are also embedded into the agent jar.
+    implementation files(
+            file("$asmDir/asm/9.9/asm-9.9.jar"),
+            file("$asmDir/asm-tree/9.9/asm-tree-9.9.jar"),
+            file("$asmDir/asm-commons/9.9/asm-commons-9.9.jar"))
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir file('../common/src/main/java')
+            srcDir file('src/main/java')
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+//GitHub@NDBlockConnect | BlockConnect@StarsailsClover
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+jar {
+    archiveVersion = mod_version + '-native-26.4.1'
+    manifest {
+        attributes([
+            'Premain-Class'       : 'dev.despotes.vanilla.DespotesAgent',
+            'Agent-Class'         : 'dev.despotes.vanilla.DespotesAgent',
+            'Can-Retransform-Classes' : 'true',
+            'Specification-Title' : mod_id,
+            'Implementation-Version' : mod_semver
+        ])
+    }
+    // v26.2-Alpha.3: embed the ASM classes so the agent jar is self-contained — the JVM
+    // only puts the agent jar itself on the system classpath at premain time.
+    from {
+        configurations.runtimeClasspath.filter { it.name.startsWith('asm') }.collect {
+            zipTree(it).matching { exclude 'META-INF/**' }
+        }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

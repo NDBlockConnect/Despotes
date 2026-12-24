@@ -22,7 +22,7 @@ Despotes 在 Minecraft 客户端进程内部运行一个小型控制服务器：
 
 | 平台 | 分支 | Minecraft 版本 |
 |---|---|---|
-| Minecraft 原生（premain javaagent + Mixin） | `native` | 1.20.1, 1.21.1, 1.21.4, 1.21.10, 26.1.2, 26.2 |
+| Minecraft 原生（premain javaagent + Mixin） | `native` | 1.20.1, 1.21.1, 1.21.4, 1.21.10, 26.1.2, 26.2, 26.4.1（本地模块，未发布） |
 | Aprism Native（`.aje`） | `aprism` | 26.2 |
 | Fabric | `fabric` | 1.20.1, 1.21.1, 1.21.4, 1.21.10, 26.1.2, 26.2 |
 | NeoForge | `neoforge` | 1.21.1, 1.21.4, 1.21.10, 26.1.2, 26.2 |

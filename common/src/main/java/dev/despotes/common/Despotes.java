@@ -140,7 +140,7 @@ public final class Despotes {
             // Yield OS focus on start: minimize once so the launcher/user keeps focus.
             try {
                 platform.setWindowMinimized(true);
-                platform.scheduleOnClientThread(() -> platform.setWindowMinimized(false));
+                platform.scheduleOnClientThread(platform::restoreWindowWithoutFocus);
                 platform.log("[Despotes] window.grabFocusOnStart=false; not taking focus on start.");
             } catch (Throwable t) {
                 platform.log("[Despotes] focus yield on start failed: " + t);

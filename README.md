@@ -25,7 +25,7 @@ Despotes runs a small control server *inside* the Minecraft client process:
 
 | Platform | Branch | Minecraft versions |
 |---|---|---|
-| Minecraft Native (premain javaagent + Mixin) | `native` | 1.20.1, 1.21.1, 1.21.4, 1.21.10, 26.1.2, 26.2 |
+| Minecraft Native (premain javaagent + Mixin) | `native` | 1.20.1, 1.21.1, 1.21.4, 1.21.10, 26.1.2, 26.2, 26.4.1 (local module, unreleased) |
 | Aprism Native (`.aje`) | `aprism` | 26.2 |
 | Fabric | `fabric` | 1.20.1, 1.21.1, 1.21.4, 1.21.10, 26.1.2, 26.2 |
 | NeoForge | `neoforge` | 1.21.1, 1.21.4, 1.21.10, 26.1.2, 26.2 |

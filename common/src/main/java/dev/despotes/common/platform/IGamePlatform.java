@@ -316,6 +316,15 @@ public interface IGamePlatform {
     }
 
     /**
+     * Undo the start-up minimize without taking OS focus back from the user's window.
+     * Default keeps the legacy restore path; SDL3 platforms override with a non-activating
+     * restore so {@code grabFocusOnStart=false} never steals the foreground.
+     */
+    default void restoreWindowWithoutFocus() {
+        setWindowMinimized(false);
+    }
+
+    /**
      * Run a semantic function action (F5-class keys, issue 4). Returns true when handled.
      * Names: "toggle-perspective" | "toggle-debug" | "toggle-fullscreen" | "toggle-hide-gui"
      * | "open-inventory" | "screenshot-save" | "reload-resources".
